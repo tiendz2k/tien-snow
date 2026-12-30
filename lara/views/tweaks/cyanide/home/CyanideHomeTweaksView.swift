@@ -16,7 +16,7 @@ struct CyanideHomeTweaksView: View {
                 Section(header: HeaderLabel(text: "Home Screen", icon: "house")) {
                     NavigationLink("Home Layout Extras", destination: HomeLayoutExtrasView(mgr: mgr))
                         .disabled(!mgr.rcready)
-                    NavigationLink("Hide Home Bar", destination: HideHomeBarView(mgr: mgr))
+                    NavigationLink("Ẩn thanh Home", destination: HideHomeBarView(mgr: mgr))
                         .disabled(!mgr.vfsready && !mgr.sbxready)
                     NavigationLink("SBCustomizer Extras", destination: SBCustomizerExtrasView(mgr: mgr))
                         .disabled(!mgr.rcready)

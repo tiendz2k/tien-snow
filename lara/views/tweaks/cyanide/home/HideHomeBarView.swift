@@ -24,9 +24,9 @@ struct HideHomeBarView: View {
 
     var body: some View {
         List {
-            Section(header: HeaderLabel(text: "Hide Home Bar", icon: "iphone"),
+            Section(header: HeaderLabel(text: "Ẩn thanh Home", icon: "iphone"),
                     footer: Text("Zeroes MaterialKit.framework/Assets.car so the home indicator is not drawn. Respring to refresh SpringBoard assets. A backup is stored in Documents before the first apply.")) {
-                CyanideHomeRunButton(title: "Hide Home Bar", systemImage: "eye.slash",
+                CyanideHomeRunButton(title: "Ẩn thanh Home", systemImage: "eye.slash",
                                      disabled: !mgr.vfsready, running: running) {
                     apply()
                 }
@@ -50,7 +50,7 @@ struct HideHomeBarView: View {
 
             CyanideHomeStatusBanner(text: status)
         }
-        .navigationTitle("Hide Home Bar")
+        .navigationTitle("Ẩn thanh Home")
         .onAppear {
             hasBackup = FileManager.default.fileExists(atPath: backupURL.path)
         }

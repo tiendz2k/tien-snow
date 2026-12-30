@@ -50,7 +50,11 @@ cp -r "$DD_APP_PATH" "$TARGET_APP"
 fi
 
 echo "[*] Stripping signature..."
-codesign --remove "$TARGET_APP"
+if [ -e "$TARGET_APP/_CodeSignature" ]; then
+    codesign --remove "$TARGET_APP" || echo "[!] codesign --remove failed, continuing (unsigned build)"
+else
+    echo "[*] No _CodeSignature present, skipping codesign --remove"
+fi
 if [ -e "$TARGET_APP/_CodeSignature" ]; then
     rm -rf "$TARGET_APP/_CodeSignature"
 fi

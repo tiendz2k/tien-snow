@@ -2,31 +2,33 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CFBundleDisplayName</key>
+	<string>Tien Snow</string>
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>en</string>
 		<string>zh-Hans</string>
 		<string>zh-Hant</string>
+		<string>vi</string>
 	</array>
-	<key>CFBundleDisplayName</key>
-	<string>Tien Snow</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.tiendz2k.tiensnow.actions</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>tiensnow</string>
+				<string>cyanide</string>
+				<string>lara</string>
+			</array>
+		</dict>
+	</array>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>
 	</array>
 	<key>UIFileSharingEnabled</key>
 	<true/>
-	<key>CFBundleURLTypes</key>
-	<array>
-		<dict>
-			<key>CFBundleURLName</key>
-			<string>com.roooot.lara.actions</string>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>cyanide</string>
-				<string>lara</string>
-			</array>
-		</dict>
-	</array>
 </dict>
 </plist>
