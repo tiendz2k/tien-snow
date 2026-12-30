@@ -46,7 +46,7 @@ struct CyanideStatusHubView: View {
                         .disabled(!mgr.sbxready && !mgr.vfsready)
                     NavigationLink("Supervision", destination: SupervisionView(mgr: mgr))
                         .disabled(!mgr.sbxready)
-                    NavigationLink("MobileGestalt Extras", destination: MobileGestaltExtrasView(mgr: mgr))
+                    NavigationLink("MobileGestalt Extras", destination: MobileGestaltExtrasView(mgr: mgr).riskyGate("MobileGestalt", RiskyText.gestalt))
                         .disabled(!mgr.sbxready)
                 }
 

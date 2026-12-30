@@ -50,7 +50,7 @@ struct TweaksView: View {
         Section(header: HeaderLabel(text: "Màn hình chính", icon: "house")) {
             NavigationLink("RemoteCall Customizer", destination: RemoteView(mgr: mgr))
                 .disabled(!mgr.rcready)
-            NavigationLink("Liquid Glass", destination: LiquidGlassView())
+            NavigationLink("Liquid Glass", destination: LiquidGlassView().riskyGate("Liquid Glass Dock", RiskyText.liquidGlassDock))
                 .disabled(!mgr.vfsready)
             NavigationLink("SpringBoard Customizer", destination: SpringBoardView(mgr: mgr))
                 .disabled(!mgr.vfsready)
@@ -95,7 +95,7 @@ struct TweaksView: View {
                 .disabled(!mgr.sbxready && !mgr.vfsready)
                 .disabled(!mgr.sbxready && !mgr.vfsready)
                 .disabled(!mgr.sbxready)
-            NavigationLink("Custom Overwrite", destination: CustomView(mgr: mgr))
+            NavigationLink("Custom Overwrite", destination: CustomView(mgr: mgr).riskyGate("Custom Overwrite", RiskyText.customOverwrite))
                 .disabled(!mgr.vfsready)
             NavigationLink("OTA Updates", destination: OTAView(mgr: mgr))
         }
