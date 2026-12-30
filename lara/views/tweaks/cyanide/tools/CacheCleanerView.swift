@@ -57,7 +57,7 @@ struct CacheCleanerView: View {
                     HStack {
                         Text("Selected")
                         Spacer()
-                        Text("\(selectedCount) item(s), \(cyFormatBytes(selectedBytes))")
+                        Text("\(selectedCount) mục, \(cyFormatBytes(selectedBytes))")
                             .foregroundColor(.secondary)
                             .monospacedDigit()
                     }
@@ -240,11 +240,11 @@ struct CacheCleanerView: View {
                     }
                     HStack(spacing: 8) {
                         if item.kind == .appCaches {
-                            Text("Caches \(cyFormatBytes(item.cacheBytes))")
+                            Text("Bộ nhớ đệm \(cyFormatBytes(item.cacheBytes))")
                             Text("tmp \(cyFormatBytes(item.tempBytes))")
                         } else {
                             Text(cyFormatBytes(item.totalBytes))
-                            if item.fileCount > 0 { Text("\(item.fileCount) file(s)") }
+                            if item.fileCount > 0 { Text("\(item.fileCount) file") }
                         }
                         if item.active {
                             Text("Active")

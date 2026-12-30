@@ -50,7 +50,7 @@ struct SettingsView: View {
     @AppStorage("fmRecursiveSearch") private var fmRecursiveSearch: Bool = false
     
     @AppStorage("rcDockUnlimited") private var rcDockUnlimited: Bool = false
-    @AppStorage("appLanguage") private var appLanguage: String = AppLanguage.system.rawValue
+    @AppStorage("appLanguage") private var appLanguage: String = AppLanguage.vietnamese.rawValue
     
     var body: some View {
         NavigationStack {

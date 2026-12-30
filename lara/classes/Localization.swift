@@ -24,6 +24,7 @@ func LF(_ key: String, _ args: CVarArg...) -> String {
 /// In-app language picker options. "system" follows the iOS language order.
 enum AppLanguage: String, CaseIterable, Identifiable {
     case system = "system"
+    case vietnamese = "vi"
     case english = "en"
     case simplifiedChinese = "zh-Hans"
     case traditionalChinese = "zh-Hant"
@@ -33,6 +34,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     var displayName: String {
         switch self {
         case .system: return L("System Default")
+        case .vietnamese: return "Tiếng Việt"
         case .english: return "English"
         case .simplifiedChinese: return "简体中文 (Simplified Chinese)"
         case .traditionalChinese: return "繁體中文 (Traditional Chinese)"

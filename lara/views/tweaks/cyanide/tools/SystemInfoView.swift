@@ -110,8 +110,8 @@ struct SystemInfoView: View {
                                 .foregroundColor(.secondary)
                                 .lineLimit(1)
                             HStack(spacing: 8) {
-                                Text("App \(cyFormatBytes(app.appBytes))")
-                                Text("Data \(cyFormatBytes(app.dataBytes))")
+                                Text("Ứng dụng \(cyFormatBytes(app.appBytes))")
+                                Text("Dữ liệu \(cyFormatBytes(app.dataBytes))")
                                 if app.incomplete {
                                     Text("≥")
                                         .foregroundColor(.orange)

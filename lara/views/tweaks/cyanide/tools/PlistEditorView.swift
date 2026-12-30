@@ -197,7 +197,7 @@ struct PlistContainerScreen: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
                         ForEach(PlistValueType.allCases) { type in
-                            Button("Add \(type.rawValue)") {
+                            Button("Thêm \(type.rawValue)") {
                                 addType = type
                                 if isDict {
                                     newKey = "New Key"
@@ -228,7 +228,7 @@ struct PlistContainerScreen: View {
                 }
             }
         } message: {
-            Text("New \(addType.rawValue) key")
+            Text("Khóa \(addType.rawValue) mới")
         }
         .alert("Rename Key", isPresented: .constant(renamePath != nil)) {
             TextField("Key", text: $renameText)

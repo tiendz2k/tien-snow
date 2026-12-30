@@ -137,7 +137,7 @@ struct CylinderEffectsView: View {
                         if let broken {
                             Image(systemName: "exclamationmark.triangle.fill")
                                 .foregroundColor(.orange)
-                                .accessibilityLabel(Text("Broken: \(broken)"))
+                                .accessibilityLabel(Text("Hỏng: \(broken)"))
                         }
                     }
                     Text(effect.folder + (effect.isBundled ? "" : " · user"))

@@ -28,6 +28,13 @@ struct lara: App {
     @State private var selectedtab: taboptions = .applying
     
     init() {
+        // Tien Snow is Vietnamese-first: default the whole UI to Vietnamese
+        // once, unless the user later picks another language in Settings.
+        if !UserDefaults.standard.bool(forKey: "tienSnowViDefaultV1") {
+            UserDefaults.standard.set(true, forKey: "tienSnowViDefaultV1")
+            UserDefaults.standard.set(AppLanguage.vietnamese.rawValue, forKey: "appLanguage")
+            AppLanguage.apply(AppLanguage.vietnamese.rawValue)
+        }
         #if DEBUG
         weonadebugbuild_pjbweouttahereexclamationmark = true
         #endif

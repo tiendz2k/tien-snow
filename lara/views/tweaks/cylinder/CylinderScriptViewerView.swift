@@ -49,7 +49,7 @@ struct CylinderScriptViewerView: View {
                 }
                 .disabled(testing)
                 if let broken = catalog.broken[effect.id] {
-                    Text("Broken: \(broken)")
+                    Text("Hỏng: \(broken)")
                         .font(.footnote)
                         .foregroundColor(.orange)
                 }

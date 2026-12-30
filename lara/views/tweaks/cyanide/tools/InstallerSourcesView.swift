@@ -55,7 +55,7 @@ struct InstallerSourcesView: View {
                                     .font(.caption)
                                     .foregroundColor(.secondary)
                                     .lineLimit(1)
-                                Text("\(source.tweaks.count) tweak(s)")
+                                Text("\(source.tweaks.count) tweak")
                                     .font(.caption2)
                                     .foregroundColor(.secondary)
                             }

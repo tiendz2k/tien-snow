@@ -40,7 +40,7 @@ struct DaemonManagerView: View {
                     HStack {
                         Text("Pending changes")
                         Spacer()
-                        Text("\(stagedOff) disable, \(stagedOn) enable")
+                        Text("\(stagedOff) tắt, \(stagedOn) bật")
                             .foregroundColor(.secondary)
                     }
                 }
@@ -164,12 +164,12 @@ struct DaemonGroupRow: View {
                     .foregroundColor(.secondary)
                     .lineLimit(2)
                 HStack(spacing: 6) {
-                    Text("\(group.labels.count) daemon(s)")
+                    Text("\(group.labels.count) daemon")
                     if disabledCount > 0 {
-                        Text("• \(disabledCount) disabled").foregroundColor(.red)
+                        Text("• \(disabledCount) đã tắt").foregroundColor(.red)
                     }
                     if stagedCount > 0 {
-                        Text("• \(stagedCount) pending").foregroundColor(.orange)
+                        Text("• \(stagedCount) đang chờ").foregroundColor(.orange)
                     }
                     if group.caution != nil {
                         Text("• caution").foregroundColor(.orange)
