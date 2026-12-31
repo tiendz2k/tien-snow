@@ -1,2 +1,2 @@
-# NOTICE — Tien Snow 1.0.0 (bản cá nhân cho Tiến, không phát hành)
+# NOTICE — Aurora 1.0.0 (bản cá nhân cho Tiến, không phát hành)
 Dựa trên Lara-f2 (Ping-2o/lara-f2, AGPL-3.0, commit 389e7ee), gồm các port Cyanide (kolbicz/Cyanide, AGPL-3.0). Ý tưởng preset bền học từ Erosion (GPL-3.0), keep-alive từ Penumbra (AGPL-3.0), diagnostics/backup từ GestaltMoon/Samae (GPL-3.0) — không sao chép mã của bốn dự án sau. Font Sriracha: SIL OFL (Google Fonts). Toàn bộ mã nguồn kèm theo theo AGPL-3.0, xem LICENSE.

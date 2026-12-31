@@ -1,4 +1,4 @@
-# Spec — Tien Snow 1.0.0 (cho Tiến)
+# Spec — Aurora 1.0.0 (cho Tiến)
 ## Problem
 Tiến phải dùng nhiều app rời rạc; Snow chỉ có ở Lara, cấu hình mất khi reboot, nhiều mục nguy hiểm/broken, UI tiếng Anh, branding upstream.
 ## Solution

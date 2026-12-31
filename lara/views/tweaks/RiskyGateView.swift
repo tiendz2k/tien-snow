@@ -6,12 +6,35 @@ struct RiskyGateView<Content: View>: View {
     let risk: String
     @ViewBuilder let content: () -> Content
     @State private var confirmed = false
+    @State private var confirmUnlock = false
+    @AppStorage(AuroraSafeMode.showRiskyKey) private var showRisky = false
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
         Group {
             if confirmed {
                 content()
+            } else if !AuroraSafeMode.riskyVisible {
+                VStack(spacing: 14) {
+                    Image(systemName: "lock.shield.fill")
+                        .font(.largeTitle).foregroundStyle(AuroraTheme.accent)
+                    Text("Mục rủi ro đang bị khoá")
+                        .font(.headline)
+                    Text("Chế độ an toàn đang bật. Mục “\(title)” có thể làm máy treo hoặc phải khởi động lại để khôi phục.")
+                        .font(.subheadline).foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                    Button("Mở mục rủi ro", role: .destructive) { confirmUnlock = true }
+                    Button("Quay lại") { dismiss() }
+                }
+                .padding()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(AuroraBackground())
+                .alert("⚠️ Mở mục rủi ro?", isPresented: $confirmUnlock) {
+                    Button("Huỷ", role: .cancel) { }
+                    Button("Mở mục rủi ro", role: .destructive) { showRisky = true }
+                } message: {
+                    Text("Sau khi mở, các mục rủi ro sẽ hiện kèm cảnh báo riêng trước khi vào. Snow và font sẽ mất nếu máy khởi động lại.")
+                }
             } else {
                 Color.clear
                     .alert("⚠️ Cảnh báo rủi ro: \(title)", isPresented: .constant(true)) {

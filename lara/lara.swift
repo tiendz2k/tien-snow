@@ -28,7 +28,7 @@ struct lara: App {
     @State private var selectedtab: taboptions = .applying
     
     init() {
-        // Tien Snow is Vietnamese-first: default the whole UI to Vietnamese
+        // Aurora is Vietnamese-first: default the whole UI to Vietnamese
         // once, unless the user later picks another language in Settings.
         if !UserDefaults.standard.bool(forKey: "tienSnowViDefaultV1") {
             UserDefaults.standard.set(true, forKey: "tienSnowViDefaultV1")
@@ -58,14 +58,14 @@ struct lara: App {
             TabView(selection: $selectedtab) {
                 ContentView()
                     .tabItem {
-                        Image(systemName: "wrench.and.screwdriver.fill")
+                        Label("Trang chủ", systemImage: "house.fill")
                     }
                     .tag(taboptions.applying)
                 
                 // this has gotta fucking go
                 TweaksView(mgr: mgr)
                     .tabItem {
-                        Image(systemName: "ant.fill")
+                        Label("Tinh chỉnh", systemImage: "sparkles")
                     }
                     .tag(taboptions.tweaks)
                 
@@ -74,7 +74,7 @@ struct lara: App {
                 if showfmintabs {
                     SantanderView(startPath: "/")
                         .tabItem {
-                            Image(systemName: "folder.fill")
+                            Label("Tệp", systemImage: "folder.fill")
                         }
                         .tag(taboptions.files)
                 }
@@ -83,7 +83,7 @@ struct lara: App {
                 if logsdisplaymode == .tabs {
                     LogsView(logger: globallogger)
                         .tabItem {
-                            Image(systemName: "terminal")
+                            Label("Nhật ký", systemImage: "terminal")
                         }
                         .tag(taboptions.logs)
                 }

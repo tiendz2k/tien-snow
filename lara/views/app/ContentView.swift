@@ -16,6 +16,7 @@ struct ContentView: View {
     @State private var showSettings: Bool = false
     @State private var dlingkcache: Bool = false
     @State private var fetchingProfile: Bool = false
+    @State private var showRebootReminder: Bool = false
     
     init() {
         globallogger.capture()
@@ -24,7 +25,22 @@ struct ContentView: View {
     var body: some View {
         NavigationStack {
             List {
-                Section { Text("Chào Tiến ❄️ Snow, font Sriracha và preset của cậu ở tab Tweaks nhé.").font(.subheadline) }
+                Section {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text("Chào Tiến ❄️")
+                            .font(.title2.weight(.bold))
+                        Text("Aurora — Snow, font Sriracha và hiệu ứng của cậu.")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                        AuroraTheme.wave.frame(height: 4).clipShape(Capsule())
+                        HStack(spacing: 8) {
+                            AuroraStatusPill(title: "Snow", ok: mgr.rcready)
+                            AuroraStatusPill(title: "Font", ok: mgr.vfsready)
+                            AuroraStatusPill(title: "Hệ thống", ok: mgr.dsready)
+                        }
+                    }
+                    .padding(.vertical, 4)
+                }
+                .listRowBackground(AuroraTheme.card)
                 AlertsSection
                 KRWSection
                 RCSection
@@ -32,7 +48,8 @@ struct ContentView: View {
                 DebugSection
                 InlineLogsView()
             }
-            .navigationTitle("Tien Snow")
+            .navigationTitle("Aurora")
+            .auroraListStyle()
             .toolbar {
                 if selectedlogsdisplaymode == .toolbar {
                     Button(action: {
@@ -51,7 +68,15 @@ struct ContentView: View {
                 SettingsView()
             }
         }
+        .alert("Máy vừa khởi động lại", isPresented: $showRebootReminder) {
+            Button("Đã hiểu", role: .cancel) { }
+        } message: {
+            Text("Snow và font đã mất sau khi khởi động lại. Cậu chạy lại Initialize System rồi áp lại Snow và font Sriracha nhé, làm từng mục một thôi.")
+        }
         .onAppear {
+            if AuroraRebootReminder.checkAndRecord() {
+                showRebootReminder = true
+            }
             if !mgr.profileReady && !fetchingProfile {
                 fetchSignedProfile()
             }
@@ -350,7 +375,7 @@ struct ContentView: View {
                         Text("iOS 16 tip: Open Control Center after tapping Initialize RemoteCall. This significantly improves the success rate and speed.")
                             .fontWeight(.semibold)
                             .foregroundColor(.orange)
-                        Text("If initialization fails after about 2 minutes, respring, relaunch Tien Snow, and try again.")
+                        Text("If initialization fails after about 2 minutes, respring, relaunch Aurora, and try again.")
                             .fontWeight(.semibold)
                             .foregroundColor(.red)
                     }

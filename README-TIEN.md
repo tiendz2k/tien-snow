@@ -1,4 +1,4 @@
-# Tien Snow 1.0.0 — của Tiến
+# Aurora 1.0.0 — của Tiến
 Snow rơi, IconBounce, font Sriracha, NiceBar pin %, passcode/theme, Dock 5 icon, Hide Home Bar, bubble AssistiveTouch.
 ## Build (cần Mac + Xcode — VM Linux không compile iOS được)
 1. Mở `lara.xcodeproj` bằng Xcode, chọn scheme `lara`.

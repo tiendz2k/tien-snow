@@ -1,6 +1,6 @@
 workflows:
-  tien-snow-ipa:
-    name: Build Tien Snow IPA (unsigned)
+  aurora-ipa:
+    name: Build Aurora IPA (unsigned)
     instance_type: mac_mini_m2
     max_build_duration: 60
     environment:
@@ -14,13 +14,13 @@ workflows:
           ./ipabuild.sh
           ls -lh *.ipa
       - name: Hash IPA
-        script: shasum -a 256 *.ipa | tee TienSnow-unsigned-ipa.sha256
+        script: shasum -a 256 *.ipa | tee Aurora-unsigned-ipa.sha256
       - name: Zip IPA for download
         script: |
-          rm -f TienSnow-1.0.0.zip
-          zip -9 TienSnow-1.0.0.zip *.ipa
-          ls -lh TienSnow-1.0.0.zip
+          rm -f Aurora-1.0.0.zip
+          zip -9 Aurora-1.0.0.zip *.ipa
+          ls -lh Aurora-1.0.0.zip
     artifacts:
       - "*.ipa"
-      - "TienSnow-1.0.0.zip"
-      - "TienSnow-unsigned-ipa.sha256"
+      - "Aurora-1.0.0.zip"
+      - "Aurora-unsigned-ipa.sha256"

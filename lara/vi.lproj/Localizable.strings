@@ -1,4 +1,4 @@
-/* Tien Snow localization (vi) — full Vietnamese UI */
+/* Aurora localization (vi) — full Vietnamese UI */
 "%@ Failed" = "%@ thất bại";
 "%d imported" = "đã nhập %d";
 "(not loaded)" = "(chưa tải)";
@@ -1014,7 +1014,7 @@
 "IOServiceMatching" = "IOServiceMatching";
 "IPsec VPN" = "IPsec VPN";
 "IconBounce runs continuously on Home. Cylinder curves icons on each page. Gravity maps drop and tilt to force and angle." = "IconBounce chạy liên tục trên Màn hình chính. Cylinder làm cong biểu tượng trên mỗi trang. Gravity ánh xạ độ rơi và độ nghiêng thành lực và góc.";
-"If initialization fails after about 2 minutes, respring, relaunch Tien Snow, and try again." = "Nếu khởi tạo thất bại sau khoảng 2 phút, hãy respring, mở lại Tien Snow và thử lại.";
+"If initialization fails after about 2 minutes, respring, relaunch Tien Snow, and try again." = "Nếu khởi tạo thất bại sau khoảng 2 phút, hãy respring, mở lại Aurora và thử lại.";
 "Ignore Hardware Check" = "Bỏ qua kiểm tra phần cứng";
 "Include Dock" = "Bao gồm Dock";
 "Incomplete" = "Chưa hoàn tất";
@@ -1344,7 +1344,7 @@
 "This tweak is no longer listed by its source." = "Tweak này không còn được nguồn của nó liệt kê.";
 "This writes back the original values for every flag changed here. Reboot to apply the restored values." = "Thao tác này ghi lại giá trị gốc cho mọi flag đã thay đổi tại đây. Khởi động lại để áp dụng giá trị đã khôi phục.";
 "This writes back the original values for every key changed on this screen. Respring or reboot after restoring to apply the change." = "Thao tác này ghi lại giá trị gốc cho mọi khóa đã thay đổi trên màn hình này. Respring hoặc khởi động lại sau khi khôi phục để áp dụng thay đổi.";
-"Tien Snow" = "Tien Snow";
+"Tien Snow" = "Aurora";
 "Timers" = "Hẹn giờ";
 "Tips" = "Mẹo";
 "Tiếp tục" = "Tiếp tục";

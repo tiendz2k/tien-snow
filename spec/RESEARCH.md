@@ -16,7 +16,7 @@ Lõi = Lara-f2 (duy nhất đáp ứng Snow bắt buộc). Lấy: preset bền k
 - MobileGestalt hidden features: chỉ đưa mục an toàn, có sao lưu gốc và khôi phục một chạm trước khi áp dụng.
 - iPhone 13 Pro Max: không bật Apple Intelligence/Siri AI/AOD thật (thiếu phần cứng); thử một mục mỗi lần, sao lưu bằng máy tính trước.
 - iPad Air M2 iPadOS 18.5: Apple Intelligence bật chính thức trong Cài đặt, không cần GestaltX.
-- Ý tưởng đưa vào Tien Snow: preset an toàn + backup/restore rõ ràng, mục nguy hiểm giữ ẩn khỏi UI.
+- Ý tưởng đưa vào Aurora: preset an toàn + backup/restore rõ ràng, mục nguy hiểm giữ ẩn khỏi UI.
 
 ### Eagle (Aura Studio)
 - Eagle hỗ trợ tới iOS 26.0.1, không chạy iPhone iOS 27.0; không đưa lõi vào để tránh vỡ.

@@ -14,6 +14,18 @@ struct TweaksView: View {
     var body: some View {
         NavigationStack {
             List {
+                AuroraSafeModeSection()
+                Section(header: HeaderLabel(text: "Aurora", icon: "sparkles")) {
+                    NavigationLink(destination: AuroraSnowSettingsView()) {
+                        Label("Chỉnh tuyết", systemImage: "snowflake")
+                    }
+                    NavigationLink(destination: AuroraBackupView()) {
+                        Label("Sao lưu / khôi phục cấu hình", systemImage: "externaldrive.badge.timemachine")
+                    }
+                    NavigationLink(destination: AuroraDiagnosticsView()) {
+                        Label("Chẩn đoán", systemImage: "stethoscope")
+                    }
+                }
                 Section {
                     NavigationLink(destination: LaraLoaderScreen()) {
                         Label {
@@ -32,6 +44,7 @@ struct TweaksView: View {
                 deviceTools.disabled(!mgr.dsready || mgr.sceneTransitioning)
             }
             .navigationTitle("Của Tiến")
+            .auroraListStyle()
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     if selectedlogsdisplaymode == .toolbar {
