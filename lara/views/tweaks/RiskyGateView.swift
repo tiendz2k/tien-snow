@@ -55,6 +55,7 @@ extension View {
 }
 
 enum RiskyText {
+    static let homeDecor = "Trang trí màn hình chính sửa giao diện SpringBoard qua RemoteCall. Áp sai thứ tự hoặc khi RemoteCall chưa ổn định có thể làm SpringBoard treo hoặc máy khởi động lại. Hãy chạy Initialize System rồi Initialize RemoteCall trước, áp từng mục một."
     static let gestalt = "MobileGestalt thay đổi định danh và khả năng phần cứng của máy. Bật sai có thể làm giao diện vỡ, app lỗi, hao pin, hoặc phải khôi phục máy."
     static let customOverwrite = "Custom Overwrite ghi đè bất kỳ file hệ thống nào. Ghi sai file có thể làm máy treo, respring liên tục hoặc không khởi động được giao diện."
     static let varClean = "VarClean xoá file trong vùng hệ thống. Xoá nhầm có thể làm mất dữ liệu hoặc app hệ thống hoạt động sai."

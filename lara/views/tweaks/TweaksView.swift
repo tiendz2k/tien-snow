@@ -31,7 +31,9 @@ struct TweaksView: View {
                         Label {
                             VStack(alignment: .leading, spacing: 3) {
                                 Text("Snow & Hiệu ứng").font(.headline)
-                                Text("Tuyết rơi, IconBounce, xem trước rồi áp dụng")
+                                Text(mgr.vfsready && mgr.sbxready && mgr.rcready
+                                ? "Tuyết rơi, IconBounce, xem trước rồi áp dụng"
+                                : "Khoá: chạy Initialize System rồi Initialize RemoteCall trước")
                                     .font(.subheadline).foregroundStyle(.secondary)
                             }
                         } icon: {
@@ -40,6 +42,7 @@ struct TweaksView: View {
                         .frame(minHeight: 52)
                     }
                     .accessibilityIdentifier("tweakLoader")
+                    .disabled(!(mgr.vfsready && mgr.sbxready && mgr.rcready))
                 }
                 deviceTools.disabled(!mgr.dsready || mgr.sceneTransitioning)
             }
@@ -62,6 +65,8 @@ struct TweaksView: View {
     @ViewBuilder private var deviceTools: some View {
         Section(header: HeaderLabel(text: "Màn hình chính", icon: "house")) {
             NavigationLink("RemoteCall Customizer", destination: RemoteView(mgr: mgr))
+                .disabled(!mgr.rcready)
+            NavigationLink("Trang trí màn hình chính", destination: AuroraHomeDecorView(mgr: mgr).riskyGate("Trang trí màn hình chính", RiskyText.homeDecor))
                 .disabled(!mgr.rcready)
             NavigationLink("Liquid Glass", destination: LiquidGlassView().riskyGate("Liquid Glass Dock", RiskyText.liquidGlassDock))
                 .disabled(!mgr.vfsready)
