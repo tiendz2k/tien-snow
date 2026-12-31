@@ -76,7 +76,7 @@ struct AuroraHomeDecorView: View {
                         describe(aurora_clear_dock_glass(mgr.sbProc, 0), action: "khôi phục kính dock")
                     }
                 }
-                Button("Ẩn nền Dock (thử nghiệm)") {
+                Button("Ẩn nền Dock") {
                     run("Ẩn nền Dock") {
                         describe(aurora_set_dock_background_hidden(mgr.sbProc, 1), action: "ẩn nền Dock")
                     }
@@ -89,7 +89,7 @@ struct AuroraHomeDecorView: View {
             } header: {
                 Text("Dock")
             } footer: {
-                Text("Ẩn nền Dock: ẩn lớp kính/mờ phía sau Dock trên iPhone thường, icon Dock vẫn giữ nguyên. Áp một lần qua RemoteCall; SpringBoard có thể hiện lại nền khi tạo lại giao diện, respring hoặc khởi động lại máy sẽ khôi phục gốc. Dock trong suốt (bỏ kính) chỉ máy có dock nổi (iPad, iPhone Duo) mới có lớp kính này.")
+                Text("Ẩn nền Dock: bỏ hẳn lớp kính phía sau Dock theo cơ chế Cyanide terminus, icon Dock vẫn giữ nguyên, giữ được qua đổi sáng/tối và sắp xếp lại Dock cho tới khi bấm Khôi phục nền Dock, respring hoặc khởi động lại máy. Dock trong suốt (bỏ kính) chỉ máy có dock nổi (iPad, iPhone Duo) mới có lớp kính này.")
             }
 
             Section {
