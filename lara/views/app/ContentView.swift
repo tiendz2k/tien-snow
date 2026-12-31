@@ -71,7 +71,7 @@ struct ContentView: View {
         .alert("Máy vừa khởi động lại", isPresented: $showRebootReminder) {
             Button("Đã hiểu", role: .cancel) { }
         } message: {
-            Text("Snow và font đã mất sau khi khởi động lại. Cậu chạy lại Initialize System rồi áp lại Snow và font Sriracha nhé, làm từng mục một thôi.")
+            Text("Snow và font đã mất sau khi khởi động lại. Snow: Run Exploit → Initialize RemoteCall → áp Snow (không cần Initialize System). Font Sriracha thì cần Initialize System riêng. Làm từng mục một thôi nhé.")
         }
         .onAppear {
             if AuroraRebootReminder.checkAndRecord() {

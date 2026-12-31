@@ -6,11 +6,13 @@ import TweakUI
 /// Uses the Tweaks tab's existing navigation stack. The session owns its host
 /// and survives sheet presentation without a global manager or app entry point.
 struct LaraLoaderScreen: View {
+    @ObservedObject private var mgr = laramgr.shared
     @State private var session: TweakCore.LoaderSession?
     @State private var error: String?
-    @ObservedObject private var mgr = laramgr.shared
 
-    private var ready: Bool { mgr.vfsready && mgr.sbxready && mgr.rcready }
+    // Snow chỉ cần Run Exploit + Initialize RemoteCall, KHÔNG cần
+    // Initialize System (đúng như Lara gốc trên máy thật).
+    private var ready: Bool { mgr.rcready }
 
     var body: some View {
         Group {
@@ -20,12 +22,12 @@ struct LaraLoaderScreen: View {
                         .font(.largeTitle).foregroundStyle(AuroraTheme.accent)
                     Text("Snow đang khoá")
                         .font(.headline)
-                    Text("Chạy Initialize System trước, rồi Initialize RemoteCall, xong mới bật Snow và bấm Áp dụng. Áp Snow khi thiếu bước có thể làm máy khởi động lại.")
+                    Text("Chạy Run Exploit rồi Initialize RemoteCall ở trang chủ, xong mới bật Snow và bấm Áp dụng. Không cần Initialize System cho Snow đâu.")
                         .font(.subheadline).foregroundStyle(.secondary)
                         .multilineTextAlignment(.center)
                     VStack(alignment: .leading, spacing: 6) {
-                        Label(mgr.vfsready && mgr.sbxready ? "Initialize System: xong" : "Initialize System: chưa xong",
-                              systemImage: mgr.vfsready && mgr.sbxready ? "checkmark.circle.fill" : "circle")
+                        Label(mgr.dsready ? "Run Exploit: xong" : "Run Exploit: chưa xong",
+                              systemImage: mgr.dsready ? "checkmark.circle.fill" : "circle")
                         Label(mgr.rcready ? "Initialize RemoteCall: xong" : "Initialize RemoteCall: chưa xong",
                               systemImage: mgr.rcready ? "checkmark.circle.fill" : "circle")
                     }

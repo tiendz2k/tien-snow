@@ -27,22 +27,24 @@ struct TweaksView: View {
                     }
                 }
                 Section {
+                    // Snow chỉ cần Run Exploit + Initialize RemoteCall,
+                    // KHÔNG cần Initialize System (đúng như Lara gốc).
                     NavigationLink(destination: LaraLoaderScreen()) {
                         Label {
                             VStack(alignment: .leading, spacing: 3) {
                                 Text("Snow & Hiệu ứng").font(.headline)
-                                Text(mgr.vfsready && mgr.sbxready && mgr.rcready
-                                ? "Tuyết rơi, IconBounce, xem trước rồi áp dụng"
-                                : "Khoá: chạy Initialize System rồi Initialize RemoteCall trước")
+                                Text(mgr.rcready
+                                     ? "Tuyết rơi, IconBounce, xem trước rồi áp dụng"
+                                     : "Cần: Run Exploit → Initialize RemoteCall (không cần Initialize System)")
                                     .font(.subheadline).foregroundStyle(.secondary)
                             }
                         } icon: {
-                            Image(systemName: "slider.horizontal.3")
+                            Image(systemName: mgr.rcready ? "slider.horizontal.3" : "lock.fill")
                         }
                         .frame(minHeight: 52)
                     }
+                    .disabled(!mgr.rcready)
                     .accessibilityIdentifier("tweakLoader")
-                    .disabled(!(mgr.vfsready && mgr.sbxready && mgr.rcready))
                 }
                 deviceTools.disabled(!mgr.dsready || mgr.sceneTransitioning)
             }
