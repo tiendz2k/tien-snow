@@ -162,7 +162,7 @@ struct JitCandidatesView: View {
         if mgr.rcready {
             runEnable()
         } else {
-            mgr.rcinit(process: "SpringBoard", migbypass: false) { success in
+            AuroraCore.shared.initializeRemoteCall(mgr: mgr) { success in
                 if success {
                     runEnable()
                 } else {

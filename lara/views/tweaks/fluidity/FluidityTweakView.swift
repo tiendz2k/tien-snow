@@ -185,7 +185,7 @@ struct FluidityTweakView: View {
 
             if !mgr.rcready {
                 Button(L("Initialize RemoteCall")) {
-                    mgr.rcinit(process: "SpringBoard", migbypass: false)
+                    AuroraCore.shared.initializeRemoteCall(mgr: mgr) { _ in }
                 }
                 .disabled(!mgr.dsready || mgr.rcrunning || isdebugged())
             }

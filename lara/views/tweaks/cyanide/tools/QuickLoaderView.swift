@@ -37,7 +37,7 @@ struct QuickLoaderView: View {
                     Text("RemoteCall is not ready. Initialize it to execute JavaScript tweaks against SpringBoard.")
                         .foregroundColor(.secondary)
                     Button {
-                        mgr.rcinit(process: "SpringBoard", migbypass: false)
+                        AuroraCore.shared.initializeRemoteCall(mgr: mgr) { _ in }
                     } label: {
                         Text(mgr.rcrunning ? "Initializing RemoteCall..." : "Initialize RemoteCall")
                     }

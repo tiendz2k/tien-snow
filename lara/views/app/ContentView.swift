@@ -33,9 +33,9 @@ struct ContentView: View {
                             .font(.subheadline).foregroundStyle(.secondary)
                         AuroraTheme.wave.frame(height: 4).clipShape(Capsule())
                         HStack(spacing: 8) {
-                            AuroraStatusPill(title: "Snow", ok: mgr.rcready)
-                            AuroraStatusPill(title: "Font", ok: mgr.vfsready)
-                            AuroraStatusPill(title: "Hệ thống", ok: mgr.dsready)
+                            AuroraStatusPill(title: "Snow", ok: AuroraStatusCache.shared.status(from: mgr).remoteCallReady)
+                            AuroraStatusPill(title: "Font", ok: AuroraStatusCache.shared.status(from: mgr).vfsReady)
+                            AuroraStatusPill(title: "Hệ thống", ok: AuroraStatusCache.shared.status(from: mgr).kernelReady)
                         }
                     }
                     .padding(.vertical, 4)
@@ -130,7 +130,7 @@ struct ContentView: View {
                 Button((mgr.dsattempted && mgr.dsfailed) ? "Retry Exploit" : "Run Exploit", action: {
                     offsets_init()
                     mgr.profileReady = lara_profile_ready()
-                    mgr.run()
+                    AuroraCore.shared.initializeKernel(mgr: mgr)
                 })
                 .disabled(mgr.dsready || mgr.dsrunning || isdebugged() || !mgr.profileReady)
             }
@@ -180,7 +180,8 @@ struct ContentView: View {
                     guard !dlingkcache else { return }
                     dlingkcache = true
 
-                    DispatchQueue.global(qos: .userInitiated).async {
+                    AuroraCore.shared.runBackground("fetch-kernelcache") { isCancelled in
+                        guard !isCancelled() else { DispatchQueue.main.async { dlingkcache = false }; return }
                         let fetched = fetchkcache()
 
                         if fetched {
@@ -224,9 +225,7 @@ struct ContentView: View {
                         }
                     }) {
                         Button("Initialize System", action: {
-                            mgr.vfsinit { _ in
-                                mgr.sbxescape()
-                            }
+                            AuroraCore.shared.initializeSystem(mgr: mgr)
                         })
                         .disabled(!mgr.hasOffsets || !mgr.dsready || mgr.vfsrunning || mgr.sbxrunning || (mgr.vfsready && mgr.sbxready))
                     }
@@ -247,7 +246,7 @@ struct ContentView: View {
                     }) {
                         VStack(alignment: .leading, spacing: 2) {
                             Button(L("Font Overwrite")) {
-                                mgr.vfsinit()
+                                AuroraCore.shared.initializeVFS(mgr: mgr)
                             }
                             .disabled(!mgr.hasOffsets || !mgr.dsready || mgr.vfsrunning || mgr.sbxrunning || mgr.vfsready)
                             Text(L("VFS only (skips sandbox escape)"))
@@ -272,7 +271,7 @@ struct ContentView: View {
                         }
                     }) {
                         Button("Initialize VFS", action: {
-                            mgr.vfsinit()
+                            AuroraCore.shared.initializeVFS(mgr: mgr)
                         })
                         .disabled(!mgr.dsready || mgr.vfsready || mgr.vfsrunning || isdebugged())
                     }
@@ -293,7 +292,7 @@ struct ContentView: View {
                         }
                     }) {
                         Button("Escape Sandbox", action: {
-                            mgr.sbxescape()
+                            AuroraCore.shared.escapeSandbox(mgr: mgr)
                         })
                         .disabled(!mgr.dsready || mgr.sbxready || mgr.sbxrunning || isdebugged())
                     }
@@ -331,7 +330,7 @@ struct ContentView: View {
                     }
                 }) {
                     Button("Initialize RemoteCall", action: {
-                        mgr.rcinit(process: "SpringBoard", migbypass: false) { success in
+                        AuroraCore.shared.initializeRemoteCall(mgr: mgr) { success in
                             if success {
                                 mgr.logmsg("rc init succeeded!")
                                 let pid = mgr.rccall(name: "getpid")

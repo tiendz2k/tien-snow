@@ -201,7 +201,7 @@ struct JitView: View {
 	        if mgr.rcrunning {
 	            runenable()
 	        } else {
-	            mgr.rcinit(process: "SpringBoard", migbypass: false) { success in
+	            AuroraCore.shared.initializeRemoteCall(mgr: mgr) { success in
 	                if success {
 	                    runenable()
 	                } else {
