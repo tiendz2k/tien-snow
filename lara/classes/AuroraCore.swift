@@ -135,18 +135,13 @@ final class AuroraCore {
     /// or a failed attempt to allow a retry).
     @discardableResult
     func initializeKernel(mgr: laramgr) -> Bool {
-        initLock.lock()
-        if kernelInitRequested || mgr.dsready || mgr.dsrunning {
-            initLock.unlock()
-            return false
-        }
-        kernelInitRequested = true
-        initLock.unlock()
-        AuroraStatusCache.shared.invalidate()
-        mgr.run { [weak self] ok in
-            if !ok { self?.resetKernelGate() }
-            AuroraStatusCache.shared.invalidate()
-        }
+        // Exploit entry must stay byte-for-byte the upstream Lara path:
+        // direct mgr.run() with no gate, lock, cache invalidation or
+        // completion handler wrapped around ds_run(). laramgr.run()
+        // already guards dsrunning/teardown itself. (Aurora reboot
+        // investigation 2026-12-31: remove every Aurora-layer difference
+        // from the exploit path.)
+        mgr.run()
         return true
     }
 

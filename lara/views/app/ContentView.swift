@@ -33,9 +33,9 @@ struct ContentView: View {
                             .font(.subheadline).foregroundStyle(.secondary)
                         AuroraTheme.wave.frame(height: 4).clipShape(Capsule())
                         HStack(spacing: 8) {
-                            AuroraStatusPill(title: "Snow", ok: AuroraStatusCache.shared.status(from: mgr).remoteCallReady)
-                            AuroraStatusPill(title: "Font", ok: AuroraStatusCache.shared.status(from: mgr).vfsReady)
-                            AuroraStatusPill(title: "Hệ thống", ok: AuroraStatusCache.shared.status(from: mgr).kernelReady)
+                            AuroraStatusPill(title: "Snow", ok: mgr.rcready)
+                            AuroraStatusPill(title: "Font", ok: mgr.vfsready)
+                            AuroraStatusPill(title: "Hệ thống", ok: mgr.dsready)
                         }
                     }
                     .padding(.vertical, 4)
