@@ -10,6 +10,13 @@ struct AuroraHomeDecorView: View {
 
     var body: some View {
         List {
+            if !mgr.rcready {
+                Section {
+                    Label("RemoteCall chưa sẵn sàng. Hãy Chạy exploit rồi Khởi tạo RemoteCall ở Trang chủ trước, các nút dưới sẽ sáng lên.",
+                          systemImage: "lock.fill")
+                        .font(.subheadline)
+                }
+            }
             Section {
                 Button("Ngày cạnh đồng hồ (HH:mm dd/MM)") {
                     run("Ngày cạnh đồng hồ") {
@@ -106,6 +113,7 @@ struct AuroraHomeDecorView: View {
                 }
             }
         }
+        .auroraListStyle()
         .navigationTitle("Trang trí màn hình chính")
         .navigationBarTitleDisplayMode(.inline)
         .disabled(running || !mgr.rcready)
