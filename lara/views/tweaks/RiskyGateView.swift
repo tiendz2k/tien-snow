@@ -36,13 +36,30 @@ struct RiskyGateView<Content: View>: View {
                     Text("Sau khi mở, các mục rủi ro sẽ hiện kèm cảnh báo riêng trước khi vào. Snow và font sẽ mất nếu máy khởi động lại.")
                 }
             } else {
-                Color.clear
-                    .alert("⚠️ Cảnh báo rủi ro: \(title)", isPresented: .constant(true)) {
-                        Button("Huỷ", role: .cancel) { dismiss() }
-                        Button("Tiếp tục", role: .destructive) { confirmed = true }
-                    } message: {
+                // Cảnh báo hiện trực tiếp trong màn hình, không dùng
+                // alert gắn cứng trên nền trong suốt: alert đó có thể
+                // không trình được lúc chuyển màn hình, để lại nền đen.
+                ScrollView {
+                    VStack(spacing: 14) {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .font(.largeTitle).foregroundStyle(.orange)
+                        Text("⚠️ Cảnh báo rủi ro: \(title)")
+                            .font(.headline)
+                            .multilineTextAlignment(.center)
                         Text("\(risk)\n\nNếu máy treo, respring liên tục hoặc giao diện lỗi, hãy khởi động lại iPhone để khôi phục. Snow và font sẽ mất sau khi khởi động lại, cần áp lại. Sao lưu máy trước khi dùng mục này.")
+                            .font(.subheadline).foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                        Button("Tiếp tục", role: .destructive) { confirmed = true }
+                            .buttonStyle(.borderedProminent)
+                        Button("Huỷ", role: .cancel) { dismiss() }
                     }
+                    .padding()
+                    .frame(maxWidth: .infinity)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(AuroraBackground())
+                .navigationTitle(title)
+                .navigationBarTitleDisplayMode(.inline)
             }
         }
     }
